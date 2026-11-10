@@ -1,0 +1,49 @@
+[package]
+name = "psk-modulator"
+version = "0.1.0"
+edition = "2021"
+authors = ["Terry Joel Casani Valencia"]
+description = "High-performance digital Phase Shift Keying (BPSK, QPSK) baseband I/Q modulator with Root-Raised Cosine (RRC) pulse shaping in Rust for SDR"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/tcasaniv/psk-modulator-rs"
+homepage = "https://github.com/tcasaniv/psk-modulator-rs"
+documentation = "https://docs.rs/psk-modulator"
+readme = "README.md"
+keywords = ["psk", "bpsk", "qpsk", "rrc", "sdr"]
+categories = ["multimedia::encoding", "science"]
+exclude = [
+    "/.github",
+    "/dist",
+    "*.wav",
+    "*.raw",
+    "*.bin",
+    "*.iq"
+]
+
+[lib]
+name = "psk_modulator"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "psk-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+wasm = ["wasm-bindgen"]
+
+[dependencies]
+hound = "3.5"
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
